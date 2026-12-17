@@ -91,4 +91,15 @@ for (const file of [
 
 if (fs.statSync("favicon.svg").size < 50) fail("favicon.svg looks empty");
 
+const out = path.join(root, "public");
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+for (const file of ["index.html", "styles.css", "main.js", "favicon.svg"]) {
+  fs.copyFileSync(path.join(root, file), path.join(out, file));
+}
+for (const dir of ["images", "fonts"]) {
+  fs.cpSync(path.join(root, dir), path.join(out, dir), { recursive: true });
+}
+if (!fs.existsSync(path.join(out, "index.html"))) fail("public/index.html was not created");
+
 console.log("build ok");
