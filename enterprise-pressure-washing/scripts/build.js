@@ -85,10 +85,15 @@ if (!css.includes("--water") || !css.includes(".compare")) {
   process.exit(1);
 }
 
-rmSync("dist", { recursive: true, force: true });
-mkdirSync("dist", { recursive: true });
+rmSync("public", { recursive: true, force: true });
+mkdirSync("public", { recursive: true });
 for (const entry of ["index.html", "styles.css", "main.js", "favicon.svg", "images", "fonts"]) {
-  cpSync(entry, path.join("dist", entry), { recursive: true });
+  cpSync(entry, path.join("public", entry), { recursive: true });
+}
+
+if (!readFileSync("public/index.html", "utf8").includes("Enterprise Pressure Washing")) {
+  console.error("public/index.html was not written.");
+  process.exit(1);
 }
 
 console.log("Build ok.");
