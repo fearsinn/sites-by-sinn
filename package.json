@@ -1,0 +1,13 @@
+{
+  "name": "enterprise-pressure-washing",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Website preview for Enterprise Pressure Washing in Charlotte, NC.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node scripts/serve.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
